@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="image" href="home.png">
+<link rel="preload" href="watercolor.png" as="image">
+<title>Dinner on Wheels · Boulder Pass</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="minimap.css">
+<link rel="stylesheet" href="menu.css">
+</head>
+<body>
+<div id="menu">
+  <div id="home">
+    <div class="brand" aria-label="Dinner on Wheels"><span>Dinner</span><i>on</i><span>Wheels</span></div>
+    <button id="play">▶ &nbsp;Play</button>
+    <button id="options">⚙ &nbsp;Settings</button>
+  </div>
+  <div id="trail" hidden>
+    <div class="board">
+      <div class="toolbar"><button id="backHome" aria-label="Home">←</button><h2>Delivery trail</h2><button id="trailSettings" aria-label="Settings">⚙</button></div>
+      <div id="journey"></div>
+      <div id="stones"></div>
+      <div class="pager"><button id="prev" aria-label="Previous levels">‹</button><strong id="range"></strong><button id="next" aria-label="More levels">›</button></div>
+      <div id="order"></div><button id="begin"></button>
+    </div>
+  </div>
+</div>
+<dialog id="preferences">
+  <h2>Settings</h2>
+  <label>Sound <input type="checkbox" id="master"></label>
+  <label>Music <input type="range" id="music" min="0" max="100"></label>
+  <label>Effects <input type="range" id="effects" min="0" max="100"></label>
+  <label for="life">Robot hearts <output id="lifeCount"></output></label>
+  <input type="range" id="life" min="1" max="6" step="1">
+  <p>More hearts make monster fights easier. Each hit costs one heart. Race rules stay the same.</p>
+  <button id="done">Done</button>
+</dialog>
+<main inert>
+<header>
+<canvas id="logo" width="38" height="36"></canvas>
+<div><h1>Dinner on Wheels</h1><small>BOULDER PASS</small></div>
+<span id="hearts" role="img"></span>
+<button id="sound" aria-label="Toggle sound">♫ On</button>
+<button id="returnHome" title="Save and return home" aria-label="Save and return home"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 11 12 2l10 9-2 2-1-1v10h-5v-7h-4v7H5V12l-1 1z"/></svg><span>Home</span></button><button id="pause" aria-label="Pause and instructions">Ⅱ</button>
+</header>
+<section>
+<div id="hud">
+<div><label id="recipe">In the pot</label><div id="needs"></div></div>
+<div><label id="load">Basket</label><div id="slots"></div></div>
+<div><label id="tank">Fuel</label><meter id="fuel" min="0" max="100"></meter></div>
+</div>
+<div id="view">
+<canvas id="map" tabindex="0" aria-label="Boulder Pass game. Move with arrows or WASD. Hold F or the mouse button to fire. Enter starts delivery. W or Up jumps. Space boosts. Escape pauses."></canvas>
+<button id="mapToggle" aria-expanded="true" aria-controls="minimap">Map −</button>
+<canvas id="minimap" role="button" tabindex="0" aria-haspopup="dialog" title="Open full map" width="192" height="192" aria-label="Boulder Pass map. Cyan dot is you, gold pot is dinner, red flag is Hill Village."></canvas>
+<div id="stick"><i></i></div>
+</div>
+<footer><span id="goal" role="status"></span><button id="fire">Fire</button><button id="preview">Levels</button><button id="jump">Jump</button><button id="action">How to play</button></footer>
+</section>
+<aside><span><kbd>WASD</kbd> Move</span><span><kbd>W / ↑</kbd> Jump</span><span><kbd>Space</kbd> Boost</span><span><kbd>Esc</kbd> Pause</span></aside>
+</main>
+<dialog id="panel"><small>BOULDER PASS</small><h2 id="heading"></h2><div id="info"></div><button id="resume"></button><button id="reset">Restart level</button><button id="toLevels">Levels</button><button id="pauseHome">Home</button><button id="pauseSettings">Settings</button></dialog>
+<script src="art.js"></script>
+<script src="world.js"></script>
+<script src="courtyard.js"></script>
+<script src="village-details.js"></script>
+<script src="districts.js"></script>
+<script src="watercolor.js"></script>
+<script src="terrain.js"></script>
+<script src="state.js"></script>
+<script src="audio.js"></script>
+<script src="movement.js"></script>
+<script src="combat.js"></script>
+<script src="render.js"></script>
+<script src="tracks.js"></script>
+<script src="track-art.js"></script>
+<script src="hill-hazards.js"></script>
+<script src="hill-race.js"></script>
+<script src="valley.js"></script>
+<script src="hill-village.js"></script>
+<script src="hill-view.js"></script>
+<script src="full-map.js"></script>
+<script src="minimap.js"></script>
+<script src="ui.js"></script>
+<script src="campaign.js"></script>
+<script src="menu.js"></script>
+<script src="game.js"></script>
+</body></html>
+

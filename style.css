@@ -1,0 +1,143 @@
+*{box-sizing:border-box}
+:root{
+  color-scheme:dark;
+  font: bold 15px "Trebuchet MS",system-ui,sans-serif;
+  color:#fff1c3;
+  background:#263934;
+  --wood:linear-gradient(#79442d 0 5%,#633622 5% 55%,#583020 55%);
+  --frame:inset 0 0 0 2px #efb55b,inset 0 0 0 4px #904925,0 3px 0 #301c24,0 6px 8px #1a161b40;
+}
+body,main{margin:0;width:100%;height:100dvh;overflow:hidden}
+canvas{image-rendering:pixelated}
+main{position:relative;isolation:isolate}
+section{display:contents}
+#view{position:absolute;inset:0;touch-action:none;user-select:none;overflow:hidden}
+#map{display:block;width:100%;height:100%;outline:none}
+header,footer,#hud,#needs,#slots,aside{display:flex;align-items:center;gap:10px}
+header,footer,#hud,aside{position:absolute;z-index:2}
+header,footer{left:12px;right:12px;pointer-events:none}
+header{top:12px;gap:6px}
+header>div,#hud,#goal,dialog,#hearts{
+  background:var(--wood);
+  border:2px solid #301e24;
+  box-shadow:var(--frame);
+  border-radius:9px;
+  text-shadow:0 2px #361c1e;
+}
+header>div{padding:10px 16px 8px 52px}
+#logo{position:absolute;left:6px;width:48px;filter:drop-shadow(0 2px #42241c)}
+h1,h2{font:bold 21px/1.04 Georgia;margin:0;color:#fff3c9}
+small,label,kbd,button,#needs,#slots{font:bold 14px "Courier New",monospace}
+small,label{text-transform:uppercase;letter-spacing:1px;color:#ffcf71;font-size:12px}
+#sound{margin-left:auto}
+#hearts{display:none}
+.racing #hearts{display:block;margin-left:auto;padding:7px 12px;color:#ff8370;font-size:22px;letter-spacing:3px}
+.racing #sound{margin-left:0}
+button,#view #mapToggle{
+  pointer-events:auto;cursor:pointer;white-space:nowrap;touch-action:manipulation;
+  color:#fff3c9;background:linear-gradient(#357e75 0 49%,#23645e 50%);
+  border:2px solid #292031;border-radius:8px;
+  box-shadow:inset 0 0 0 2px #77baa0,0 3px #153837,0 5px #301e24;
+  text-shadow:0 2px #124742;padding:10px 13px;
+}
+button:hover{filter:brightness(1.12)}
+button:active{transform:translateY(3px)}
+button:disabled{filter:saturate(.35) brightness(.78);cursor:default}
+#action,#resume{
+  color:#502810;text-shadow:0 1px #ffec96;
+  background:linear-gradient(#ffd965 0 49%,#f6ad34 50%);
+  box-shadow:inset 0 0 0 2px #ffed9b,0 3px #a35122,0 5px #301e24;
+}
+#hud{
+  top:12px;left:50%;transform:translateX(-50%);padding:8px 16px;
+  gap:15px;pointer-events:none;white-space:nowrap;
+}
+#hud>div+div{border-left:2px solid #3e231d;padding-left:13px}
+label{display:block}
+#needs,#slots{height:25px;gap:4px;font-size:16px}
+#hud canvas{width:23px}
+#slots canvas{background:#341f20;outline:1px solid #b57947;border-radius:4px}
+meter{width:105px;height:23px;display:block}
+meter::-webkit-meter-bar{background:#311e24;border:1px solid #b47a45;border-radius:4px}
+meter::-webkit-meter-optimum-value{background:repeating-linear-gradient(90deg,#ffd152 0 9px,#c8732e 9px 11px)}
+#view #mapToggle{top:88px;right:14px;font-size:12px;padding:6px 10px}
+#view #minimap{top:128px;right:14px;width:clamp(76px,11vw,140px);height:auto;border:3px solid #ffcf77;border-radius:8px;pointer-events:none;box-shadow:0 0 0 3px #4c2b23,0 4px #301e24}
+footer{bottom:17px}
+#goal{padding:12px 17px;max-width:46vw;font-size:14px}
+#preview,#jump{margin-left:auto}
+#jump,.racing #preview{display:none}
+.racing #jump{display:block}
+.racing footer button{min-width:94px;font-size:18px;padding:13px}
+aside{bottom:18px;left:50%;transform:translateX(-50%);color:white;text-shadow:1px 2px 2px #222;pointer-events:none;font-size:12px}
+kbd{background:#2d2426;color:#ffdf91;padding:3px 6px;border:1px solid #eeb46c;border-radius:4px;font-size:12px}
+#stick{position:absolute;display:none;width:70px;height:70px;background:#102a3666;border:2px solid #fff9;border-radius:50%;pointer-events:none}
+#stick i{display:block;background:#fffc;width:28px;height:28px;border-radius:50%;margin:19px}
+dialog{color:inherit;padding:26px;width:min(94vw,430px);line-height:1.5;font-weight:normal}
+dialog::backdrop{background:#071419a8}
+h2{font-size:28px;margin-top:6px}
+#resume{margin-right:10px}
+@media(pointer:coarse),(max-width:1250px){aside{display:none}}
+@media(max-width:980px){
+  header>div{display:none}
+  #logo{width:39px;left:0}
+  #hud{left:60px;transform:none}
+  #hud,#needs,#slots{gap:5px}
+  #hud>div+div{padding-left:7px}
+  #hud canvas{width:19px}
+  #needs,#slots{font-size:13px}
+  meter{width:76px}
+  button{padding:9px}
+}
+@media(max-width:630px){
+  header{top:5px;left:6px;right:6px}
+  header>div{display:block;padding:6px 8px 6px 35px}
+  header small{display:none}
+  #logo{width:34px}
+  h1{font-size:14px}
+  .racing header>div{display:none}
+  .racing #hearts{font-size:17px;padding:3px 9px}
+  #hud{top:51px;left:50%;transform:translateX(-50%);padding:6px 9px}
+  #hud canvas{width:16px}
+  label{font-size:10px}
+  #needs,#slots{height:19px;gap:2px;font-size:12px}
+  meter{width:64px;height:18px}
+  #view{inset:0}
+  #view #mapToggle{top:108px;right:8px}
+  #view #minimap{top:147px;right:8px;width:67px}
+  footer{left:5px;right:5px;bottom:9px;gap:4px}
+  #goal{font-size:11px;line-height:1.2;padding:8px;max-width:50vw}
+  button,.racing footer button{font-size:12px;min-width:0;padding:10px 7px}
+}
+@media(min-width:460px) and (max-width:630px){
+  header>div{display:none}
+  #hud{top:5px;left:48px;transform:none}
+  .racing #hearts{position:absolute;top:50px;left:0}
+  #view #mapToggle{top:55px}
+  #view #minimap{top:96px}
+}
+@media(max-height:480px){
+  header{top:4px}
+  header>div,#logo{display:none}
+  #hud{top:4px;left:5px;transform:none;padding:5px 9px}
+  #view{inset:0}
+  #view #mapToggle{top:56px;right:10px}
+  #view #minimap{top:94px;width:66px;right:10px}
+  footer{bottom:8px}
+  #goal{font-size:11px;padding:7px 10px}
+  .racing footer button,button{font-size:13px;padding:7px;min-width:0}
+}
+
+
+#fire{position:absolute;right:6px;bottom:64px;border-radius:50%;height:65px;width:65px;background:#b44128;box-shadow:inset 0 0 0 3px #ffb950,0 4px #672421;font-size:16px;user-select:none}
+.racing #fire{display:none}
+body:not(.racing) #hearts{display:block;margin-left:auto;padding:6px 10px;color:#ff8370;font-size:19px;letter-spacing:2px}
+body:not(.racing) #sound{margin-left:0}
+body:not(.racing) #map{image-rendering:auto;cursor:crosshair}
+@media(max-width:720px){
+  body:not(.racing) #hearts{position:absolute;top:52px;left:0;font-size:15px}
+  body:not(.racing) #sound{margin-left:auto}
+}
+@media(max-width:459px){body:not(.racing) #hearts{top:103px}}
+@media(max-height:480px){#fire{height:48px;width:48px;bottom:47px;font-size:12px}}
+dialog:not(.atlas){max-height:94dvh;overflow:auto}
+
