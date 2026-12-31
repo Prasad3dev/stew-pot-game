@@ -10,7 +10,7 @@ function icon(parent,type){
   parent.append(tile)
 }
 function updateHud(){
-  const key=[phase,stored,bag,health].join('/')
+  const key=[level,phase,stored,bag,health].join('/')
   if(key!==hudKey){
     hudKey=key
     const needs=byId('needs'),slots=byId('slots')
@@ -26,14 +26,14 @@ function updateHud(){
       needs.append(stored[i]+'/'+total)
       icon(slots,bag[i])
     })
-    byId('action').textContent=phase==='ready'?'Start delivery':'How to play'
+    byId('action').textContent='How to play'
   }
   const percent=Math.ceil(fuel)
   byId('fuel').value=percent
   byId('tank').textContent='Fuel '+percent+'%'
   let goal='Level '+level+' · '+track.name+' · Hold F or Fire to shoot.'
   if(bag.length===3||bag.length+stored.reduce((a,b)=>a+b,0)===required)goal='Basket ready! Walk back to the stove.'
-  if(phase==='ready')goal='Dinner is ready. Start at the stove.'
+  else if(items.some(it=>it.type!==3))goal=missionHint()
   const message=noticeTime>0?notice:goal
   if(byId('goal').textContent!==message)byId('goal').textContent=message
 }
@@ -42,18 +42,20 @@ function show(title,html,button){
   byId('heading').textContent=title
   byId('info').innerHTML=html
   byId('resume').textContent=button
+  byId('seasonAgain').hidden=phase!=='lost'||panel.classList.contains('atlas')
   byId('reset').hidden=phase==='won'
   byId('toLevels').hidden=byId('pauseSettings').hidden=panel.classList.contains('atlas')
   panel.showModal()
 }
 function pause(){
-  if(menuOpen||panel.open||settings.open)return
+  if(menuOpen||panel.open||settings.open||byId("kitchen").open)return
   saveGame()
   hush()
   show('Dinner on Wheels',`<p>Use arrows or WASD on a keyboard, or drag on the map on a touchscreen.</p>
-  <p>Hold the mouse button to aim and shoot, or hold F or Fire for nearest-target shooting while you move. Imps chase, Swiftwings fly over walls, and Shellbacks have thicker armour. Defeat each marked guardian to unlock its crop.</p>
+  <p>Hold the mouse button to aim and shoot, or hold F or Fire for nearest-target shooting while you move. Imps chase, Swiftwings fly over walls, and Shellbacks have thicker armour. Defeat each marked guardian to unlock its crop. Losing all four hearts restarts the level, including ingredients already in the pot.</p>
+  <p>${orderClue(track,recipe)} A glowing bonus pickup also grants 25 fuel. ${finishing?'Your finish · '+finishing.name+' — '+finishing.benefit:''}</p>
   <p>Gather ${names[0]} to the west, ${names[1]} to the south and ${names[2]} to the east. Walk over food to fill three slots. Return to the stove to unload. Blue cans fill the fuel tank. Dodge carts and cross the south-east bridge to unlock the north gate.</p>
-  <p>Press Enter at the stove or tap Start delivery. Beat the timer for ${track.name}. ${phase==='race'?track.name+' · '+track.hint:''} Your robot runs automatically. Steer with A and D, left and right arrows, or drag sideways. Jump over rocks with ↑ or W for 10% boost, or steer around them. Steer into bends to keep your speed. Each obstacle hit costs a heart and slows you down. Three hits break the robot. A winged monster ends the race on contact.</p>
+  <p>Follow the gold arrows to gather ingredients. Finish dinner at the stove. Choose a race power or wait eight seconds for the suggested one. Beat the timer for ${track.name}. ${phase==='race'?track.name+' · '+track.hint:''} Your robot runs automatically. Steer with A and D, left and right arrows, or drag sideways. Jump over rocks with ↑ or W for 10% boost, or steer around them. Each obstacle hit costs a heart and slows you down. Three hits break the robot. A winged monster ends the race on contact.</p>
   <p>Collect lightning and press Space or tap Boost to spend 25% charge for two seconds of speed.</p>`,'Resume')
 }
 function resume(){
@@ -74,7 +76,7 @@ byId('action').onclick=command
 byId('jump').onclick=jumpHill
 panel.oncancel=e=>{e.preventDefault();resume()}
 window.addEventListener('keydown',e=>{
-  if(panel.open||settings.open)return
+  if(panel.open||settings.open||byId("kitchen").open)return
   if(menuOpen){
     if(e.code==='Escape')homeScreen()
     return
@@ -99,7 +101,6 @@ window.addEventListener('keydown',e=>{
   enableAudio()
   if(phase==='race'&&['KeyW','ArrowUp'].includes(e.code))jumpHill()
   else if(e.code==='Escape')pause()
-  else if(e.code==='Enter'&&phase==='ready')command()
   else keys.add(e.code)
 })
 window.addEventListener('keyup',e=>keys.delete(e.code))

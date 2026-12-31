@@ -1,18 +1,22 @@
 const monsterSpeed=31
 const breeds=[
-  {name:'Imp',hp:3,color:'#bc54ad'},
-  {name:'Swiftwing',hp:2,color:'#f35c32'},
-  {name:'Shellback',hp:6,color:'#43889a'}
+  {name:'Imp',hp:2,color:'#bc54ad'},
+  {name:'Swiftwing',hp:1,color:'#f35c32'},
+  {name:'Shellback',hp:4,color:'#43889a'}
 ]
 let aim=null,fireTouch=null,gunAngle=0
 function stopShooting(){
   aim=null
   fireTouch=null
 }
+function monsterHealth(kind,guard){
+  // Guardians have five, four and seven hearts respectively.
+  return guard?[5,4,7][kind]:breeds[kind].hp
+}
 function populateWilds(){
   function place(x,y,kind,guard=false){
     if(blocked(x,y))return
-    const hp=breeds[kind].hp+(guard?3:0)
+    const hp=monsterHealth(kind,guard)
     const enemy={x,y,home:{x,y},hp,max:hp,kind,guard,flash:0}
     foes.push(enemy)
     return enemy
@@ -35,7 +39,7 @@ function nearestThreat(){
   let closest=null,range=250
   for(const enemy of foes){
     const d=distance(hero,enemy)
-    if(d<range){closest=enemy;range=d}
+    if(!enemy.asleep&&d<range){closest=enemy;range=d}
   }
   return closest
 }
@@ -59,12 +63,8 @@ function hitRobot(){
   health--
   tone(86,.25)
   if(health>0)return
-  Object.assign(hero,{x:440,y:1050,recoil:null})
-  health=maxHearts
-  shield=3
-  bullets=[]
-  stopShooting()
-  say('Repaired at home. Basket saved!')
+  playLevel(level,true)
+  announceMission('Level '+level+' restarted','Four fresh hearts. Collect the ingredients again.',3)
 }
 function fight(dt){
   shotTimer-=dt
@@ -79,7 +79,7 @@ function fight(dt){
       b.x+=b.vx*dt/steps
       b.y+=b.vy*dt/steps
       if(blocked(b.x,b.y))return false
-      const hit=foes.find(e=>e.hp>0&&distance(b,e)<16)
+      const hit=foes.find(e=>e.hp>0&&!e.asleep&&distance(b,e)<16)
       if(!hit)continue
       hit.flash=.12
       hit.hp--
@@ -93,6 +93,7 @@ function fight(dt){
   })
   foes=foes.filter(e=>e.hp>0)
   for(const e of foes){
+    if(e.asleep)continue
     e.flash-=dt
     const d=distance(hero,e)
     const pursue=d<214&&distance(hero,e.home)<260&&distance(hero,stove)>115
@@ -105,7 +106,10 @@ function fight(dt){
     }else{
       steer(e,target,dt*monsterSpeed)
     }
-    if(distance(hero,e)<19)hitRobot()
+    if(distance(hero,e)<19){
+      hitRobot()
+      return
+    }
   }
 }
 function drawBlaster(){

@@ -44,7 +44,7 @@ function drawFullTown(){
     oval(x,y,4,4,'#ff6650')
     if(e.guard)mapLabel(x+14,y-24,'★',gold)
   }
-  for(const it of items){
+  for(const it of gatherTargets()){
     if(it.type===3)continue
     g.save()
     g.translate(px(it.x),py(it.y))
@@ -54,6 +54,8 @@ function drawFullTown(){
     item(0,0,it.type)
     g.restore()
   }
+  if(track.id==='coast')mapLabel(px(705),py(934),lowWater()?'LOW TIDE':'HIGH TIDE',gold)
+  if(market.source)mapLabel(px(market.source.x),py(market.source.y)-28,track.id==='night'?'FIREFLIES':'BONUS CART',gold)
   mapLabel(px(stove.x),py(stove.y)-25,'HOME STOVE',gold)
   pot(px(stove.x),py(stove.y)+14)
   if(!gateOpen)mapLabel(px(switchPad.x),py(switchPad.y),'GATE SWITCH',gold)

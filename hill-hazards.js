@@ -41,11 +41,17 @@ function updateEncounters(dt){
   const hit=hazard.kind==='log'||(hazard.kind==='gate'?delta>.32:hazard.kind==='gap'?delta<.61:delta<.34)
   if(hit&&hazard.wing)return 'monster'
   if(hit&&(hazard.kind==='gate'||hazard.kind==='dust'||jumpHeight()<.45)){
-    race.lives--
-    if(race.lives===0)return 'rocks'
-    race.slow=1.35
-    race.boost=0
-    tone(95,.22)
+    if(race.crust){
+      race.crust=false
+      race.protectedUntil=race.clock+1
+      tone(760,.23)
+    }else{
+      race.lives--
+      if(race.lives===0)return 'rocks'
+      race.slow=1.35
+      race.boost=0
+      tone(95,.22)
+    }
   }else if(hit){
     race.charge=Math.min(100,race.charge+10)
     tone(840)

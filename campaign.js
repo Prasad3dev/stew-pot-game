@@ -15,13 +15,13 @@ function writeSave(key,value){
 }
 let cleared=clamp(Number(readSave('cleared',0))||0,0,50)
 let level=1,foodIds=[0,1,2],required=9,saveClock=0
-let maxHearts=clamp(Number(readSave('hearts',3))||3,1,6)
+const maxHearts=4
 let menuOpen=true
 function saveGame(){
   if(menuOpen||phase==='won')return
   const savedItems=items.map(({guard,...it})=>({...it,guardIndex:foes.indexOf(guard)}))
   writeSave('stage-'+level,{hero,health,maxHearts,bag,stored,fuel,gateOpen,elapsed,foes,items:savedItems,phase,
-    race:phase==='race'?race:null})
+    market:marketSave(),race:phase==='race'?race:null})
 }
 function playLevel(n,fresh=false){
   if(!Number.isInteger(n)||n<1||n>50||n>cleared+1)return
@@ -35,8 +35,10 @@ function playLevel(n,fresh=false){
   menuOpen=false
   byId('menu').hidden=true
   document.querySelector('main').inert=false
+  market=null
   reset()
   const slot=fresh?null:readSave('stage-'+n,null)
+  if(!slot)prepareOrder()
   if(slot){
     hero=slot.hero
     health=clamp(slot.health+maxHearts-slot.maxHearts,1,maxHearts)
@@ -46,15 +48,24 @@ function playLevel(n,fresh=false){
     gateOpen=slot.gateOpen
     elapsed=slot.elapsed
     foes=slot.foes
+    // Carry damage forward when a saved monster still has the old maximum.
+    for(const foe of foes){
+      const maximum=monsterHealth(foe.kind,foe.guard)
+      foe.hp=clamp(foe.hp+maximum-foe.max,1,maximum)
+      foe.max=maximum
+    }
     items=slot.items.map(({guardIndex,...it})=>({...it,guard:foes[guardIndex]}))
+    prepareOrder(slot.market)
     shield=1.6
     phase=slot.phase
     if(phase==='race'||phase==='lost'){
       startHill(track)
-      if(slot.race){race=slot.race;race.countdown=3;updateRaceHud()}
+      if(slot.race){race=slot.race;race.countdown=3;race.brief=0;updateRaceHud()}
     }
   }
+  if(phase==='ready')return showKitchen()
   if(phase!=='race'){
+    announceMission(track.name+' · '+villages[track.id].dish,'Collect '+names.slice(0,3).map((name,i)=>recipe[i]+' × '+name).join('  ·  '),4)
     hudKey=''
     updateHud()
     draw()

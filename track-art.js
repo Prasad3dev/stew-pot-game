@@ -55,19 +55,19 @@ function drawTrackObstacle(p,h,d){
   g.restore()
   if(d>8)tag(p.x+h.lane*p.r,p.y-p.sprite*(h.kind==='dust'?.62:.26)-5,label,gold)
 }
-function trackSky(w,h,y){
-  const [top,low]=track.colors
+function trackSky(w,h,y,theme=track){
+  const [top,low]=theme.colors
   const sky=g.createLinearGradient(0,0,0,y)
   sky.addColorStop(0,top)
   sky.addColorStop(1,low)
   g.fillStyle=sky
   g.fillRect(0,0,w,y+1)
-  const night=track.id==='night'
+  const night=theme.id==='night'
   if(night)for(let i=0;i<72;i++)box(i*89%w,i*29%y,2,1,cream)
   oval(w*.29,y*.54,14,14,night?'#fff4d9':'#ffdf8a')
   for(let i=-1;i<16;i++){
     const x=i*w/13,r=w/10,peak=y*(.5+.25*Math.sin(i*17))
-    if(track.id==='coast'){
+    if(theme.id==='coast'){
       if(i%4===1){
         g.save()
         g.translate(0,3*Math.cos(i))
@@ -76,7 +76,7 @@ function trackSky(w,h,y){
         polygon('#ab4a35',x-16,y-4,x+12,y-4,x+8,y+1,x-11,y+1)
         g.restore()
       }
-    }else if(track.id==='sand'){
+    }else if(theme.id==='sand'){
       polygon(i%2?'#c65d40':'#ac4940',x-r,y+1,x,peak,x+r,y+1)
       polygon('#ed9555',x-r,y+1,x,peak,x-r*.25,y+1)
     }else{
@@ -85,13 +85,13 @@ function trackSky(w,h,y){
     }
   }
 }
-function trackScenery(z,side,x,y,size){
+function trackScenery(z,side,x,y,size,theme=track){
   if((z+3*side)%10!==0)return
   g.save()
   g.translate(x,y)
   g.scale(size*side,size)
   oval(3,0,21,4,'#241c3e55')
-  if(track.id==='grove'){
+  if(theme.id==='grove'){
     if(painted(6,0,0,69,98)){g.restore();return}
     for(let i=0;i<3;i++){
       const a=i*11-10,top=-67-(z+i*17)%36
@@ -103,7 +103,7 @@ function trackScenery(z,side,x,y,size){
         polygon('#195935',a,j,end,j-17,a+5,j-11)
       }
     }
-  }else if(track.id==='coast'){
+  }else if(theme.id==='coast'){
     oval(2,2,36,8,'#95e4dc')
     oval(1,0,32,7,'#e0a458')
     oval(0,-2,29,6,'#ffe3a1')
@@ -117,7 +117,7 @@ function trackScenery(z,side,x,y,size){
       polygon('#50b750',0,-56,14*s,-49,20*s,-32)
     }
     oval(0,-53,6,5,'#8c4929')
-  }else if(track.id==='sand'){
+  }else if(theme.id==='sand'){
     castShade(0,0,29,51)
     for(const [a,b,r,h] of [[0,-25,7,27],[-10,-21,7,10],[10,-28,8,11],[3,-51,6,11],[-16,-32,5,9],[17,-40,6,9]]){
       daub(a,b,r,h,'#275642',a*.023)

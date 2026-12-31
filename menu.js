@@ -6,6 +6,7 @@ function showTrail(){
   clearInput()
   hush()
   if(panel.open)panel.close()
+  if(byId('kitchen').open)byId('kitchen').close()
   document.querySelector('main').inert=true
   byId('menu').hidden=false
   byId('home').hidden=true
@@ -53,7 +54,7 @@ function drawTrail(){
     word.append(c,' '+mission.amounts[i]+' × '+pantry[id])
     order.append(word,' ')
   })
-  order.append(document.createElement('br'),t.hint)
+  order.append(document.createElement('br'),orderClue(t,mission.amounts),document.createElement('br'),t.hint)
   begin.textContent=(readSave('stage-'+selected,null)?'Continue':selected<=cleared?'Replay':'Start')+' level '+selected
 }
 function turnPage(direction){
@@ -77,17 +78,12 @@ byId('done').onclick=()=>settings.close()
 byId('master').checked=readSave('sound',true)
 byId('music').value=readSave('music',50)
 byId('effects').value=readSave('effects',50)
-byId('life').value=maxHearts
 function applySettings(){
   sound=byId('master').checked
   const music=Number(byId('music').value),effects=Number(byId('effects').value)
   soundtrack.volume=music*.0032
   effectGain=effects/50
   for(const cue of Object.values(cues))cue.volume=cue.baseVolume*effectGain
-  const hearts=Number(byId('life').value)
-  if(!menuOpen)health=clamp(health+hearts-maxHearts,1,hearts)
-  maxHearts=hearts
-  byId('lifeCount').textContent='♥'.repeat(hearts)+' '+hearts
   byId('sound').textContent=sound?'♫ On':'♫ Off'
   if(!sound)hush()
   if(!menuOpen&&phase!=='race'&&phase!=='won'&&phase!=='lost'){hudKey='';updateHud()}
@@ -96,7 +92,6 @@ function changeSettings(){
   applySettings()
   for(const key of ['music','effects'])writeSave(key,Number(byId(key).value))
   writeSave('sound',sound)
-  writeSave('hearts',maxHearts)
   if(sound)enableAudio()
 }
 settings.oninput=changeSettings

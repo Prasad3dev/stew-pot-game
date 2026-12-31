@@ -62,11 +62,7 @@ const drawMinimap=(()=>{
     box(0,0,192,192,'#244637')
     ctx.drawImage(ground,hero.x-west-span/2,hero.y-north-span/2,span,span,0,0,192,192)
     box(0,0,192,192,'#10263050')
-    for(const it of items){
-      if(it.type===3)continue
-      mark(x(it),y(it),10,cream)
-      item(x(it),y(it),it.type)
-    }
+    if(track.id==='coast'&&lowWater())mark(x({x:705}),y({y:934}),6,'#60ffaf')
     for(const enemy of foes){
       if(Math.abs(enemy.x-hero.x)<span/2&&Math.abs(enemy.y-hero.y)<span/2)mark(x(enemy),y(enemy),enemy.guard?6:4,'#ff6958')
     }
@@ -76,6 +72,39 @@ const drawMinimap=(()=>{
     ctx.scale(.7,.7)
     pot(0,12)
     ctx.restore()
+    // Clamp distant icons along the ray from the player to the target.
+    for(const it of gatherTargets()){
+      if(it.type===3||Math.max(Math.abs(x(it)-96),Math.abs(y(it)-96))>81)continue
+      mark(x(it),y(it),11,cream)
+      item(x(it),y(it),it.type)
+    }
+    const occupied=[]
+    for(const {target,angle} of bearings){
+      const dx=x(target)-96,dy=y(target)-96
+      const extent=Math.max(Math.abs(dx),Math.abs(dy))
+      if(extent<=81)continue
+      let reach=79
+      while(reach>32&&occupied.some(([a,b])=>Math.hypot(a-dx*reach/extent,b-dy*reach/extent)<26))reach-=25
+      const u=dx*reach/extent,v=dy*reach/extent
+      occupied.push([u,v])
+      ctx.save()
+      ctx.translate(96+u,96+v)
+      ctx.rotate(angle)
+      ctx.beginPath()
+      ctx.moveTo(17,0)
+      ctx.lineTo(7,-10)
+      ctx.lineTo(7,10)
+      ctx.closePath()
+      ctx.strokeStyle=ink
+      ctx.lineWidth=3
+      ctx.stroke()
+      ctx.fillStyle=gold
+      ctx.fill()
+      ctx.restore()
+      mark(96+u,96+v,11,gold)
+      if(target===stove)pot(96+u,105+v)
+      else item(96+u,96+v,target.type)
+    }
     mark(96,96,8,'#42faff')
     box(94,94,4,4,cream)
   }

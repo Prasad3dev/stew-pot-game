@@ -2,8 +2,10 @@ let cameraX=0,cameraY=0
 function resize(){
   const view=byId('view')
   const zoom=Math.max(1.45,view.clientWidth/720,view.clientHeight/560)
-  canvas.width=Math.round(view.clientWidth/zoom)
-  canvas.height=Math.round(view.clientHeight/zoom)
+  const width=Math.round(view.clientWidth/zoom),height=Math.round(view.clientHeight/zoom)
+  if(g&&g.canvas===canvas&&canvas.width===width&&canvas.height===height)return
+  canvas.width=width
+  canvas.height=height
   g=canvas.getContext('2d')
   g.imageSmoothingEnabled=false
 }
@@ -34,15 +36,19 @@ function draw(){
   g.drawImage(ground,cx-west,cy-north,w,h,cx,cy,w,h)
   animateVillage()
   const step=Math.round(Math.sin(elapsed*17)*2)
-  for(const it of items){
+  drawOrder()
+  for(const it of gatherTargets()){
     if(it.x>cx-25&&it.x<cx+w+25&&it.y>cy-20&&it.y<cy+h+40){
-      if(it.type!==3)tag(it.x,it.y-45,names[it.type].toUpperCase())
+      if(it.type!==3&&!it.bonus&&it!==market.sprout)tag(it.x,it.y-45,names[it.type].toUpperCase())
       drawPickup(it)
     }
   }
   drawHomePot()
   for(const enemy of foes){
-    if(enemy.x>cx-24&&enemy.x<cx+w+24&&enemy.y>cy-16&&enemy.y<cy+h+50)drawEnemy(enemy)
+    if(enemy.x>cx-24&&enemy.x<cx+w+24&&enemy.y>cy-16&&enemy.y<cy+h+50){
+      drawEnemy(enemy)
+      if(enemy.asleep)tag(enemy.x,enemy.y-45,'Z Z Z',gold)
+    }
   }
   if(shield>0)g.globalAlpha=.64+.3*Math.sin(elapsed*19)
   robot(hero.x,hero.y,hero.walking?step:0,hero.face)
@@ -56,14 +62,5 @@ function draw(){
     const y=(i*219+Math.sin(elapsed+i)*7)%1280
     box(x,y,2,2,'#fff2a7b0')
   }
-  let target
-  if(bag.length===3||phase==='ready'||items.every(it=>it.type===3))target=stove
-  else target=items.filter(it=>it.type!==3).sort((a,b)=>distance(hero,a)-distance(hero,b))[0]
-  if(target&&(target.x<cx+9||target.x>cx+w-9||target.y<cy+45||target.y>cy+h-35)){
-    const x=clamp(target.x,cx+32,cx+w-32),y=clamp(target.y,cy+62,cy+h-54)
-    const arrow=target.x<cx?'← ':target.x>cx+w?'→ ':target.y<cy+45?'↑ ':'↓ '
-    const name=target===stove?'HOME':names[target.type].toUpperCase()
-    const belowMap=!byId('minimap').hidden&&x>cx+w-110&&y<cy+115
-    tag(clamp(x,cx+41,cx+w-41),belowMap?cy+Math.min(122,h-10):y,arrow+name,gold)
-  }
+  updateBearings()
 }

@@ -35,7 +35,6 @@
 #preferences input{accent-color:#ffc652;width:55%}
 #preferences #master{width:21px;height:21px}
 #preferences #life{width:100%}
-#lifeCount{color:#ff8d73}
 #panel button{margin:4px 1px}
 @media(max-aspect-ratio:4/5){
  #menu{background-position:82% top}
@@ -72,3 +71,51 @@
 #panel.atlas #pauseHome{display:none}
 @media(max-width:1100px){#returnHome span{display:none}}
 @media(max-width:560px),(max-height:480px){#returnHome{position:absolute;right:0;top:47px}#view #mapToggle{top:96px}#view #minimap{top:134px}}
+#kitchen,#panel:has(.nextOrder){
+  width:min(94vw,486px);padding:22px;
+  border:3px solid #ffd478;border-radius:20px;text-align:center;
+  background:radial-gradient(ellipse at top,#245952,#0a3032 85%);
+  box-shadow:0 0 0 5px #573424,0 16px 60px #07161799,inset 0 0 0 3px #112c2b;
+}
+#kitchen h2,#panel:has(.nextOrder) h2{font:bold 28px Georgia;color:#fff0c0;margin:5px 0}
+#kitchen p,#panel:has(.nextOrder) p{margin:7px 0 12px;line-height:1.4}
+#flavours{display:grid;gap:9px}
+#flavours .flavour{
+ display:grid;grid-template-columns:46px 1fr;align-items:center;gap:2px 8px;white-space:normal;text-align:left;
+ color:#ffedcf;font:14px/1.35 system-ui;padding:10px;background:#102e31;
+ border:2px solid #407670;box-shadow:0 3px #081e22;border-radius:12px;
+}
+#flavours .flavour:is(:hover,:focus-visible,.suggested){border-color:var(--fruit);background:#22504b}
+#flavours button:focus-visible{outline:2px solid #fff6d9;outline-offset:2px}
+#flavours canvas{width:40px;height:40px;grid-row:1/3}
+#flavours strong{color:var(--fruit);font:bold 19px Georgia}
+.simmer{margin-top:18px;display:flex;justify-content:space-between;align-items:center;color:#ffde87;font-size:14px}
+#cookWait{font-size:12px;padding:8px}
+#kitchen [hidden]{display:none}
+.villageGift{color:#a5f6bc;font-size:14px;margin:7px 0}
+.nextOrder{background:#08272a;border:1px solid #b28f50;border-radius:13px;padding-bottom:4px;overflow:hidden;margin:12px 0}
+.nextOrder canvas{display:block;width:100%;margin-bottom:8px}
+.nextOrder strong{color:#ffda84;font:bold 20px Georgia}
+.nextOrder p{padding:0 10px;font-size:14px}
+#panel:has(.nextOrder) #resume{display:block;width:100%;margin:8px auto 14px}
+@media(max-height:510px){
+ #kitchen,#panel:has(.nextOrder){padding:10px 15px;width:min(95vw,720px)}
+ #flavours{grid-template-columns:repeat(3,1fr)}
+ #flavours .flavour{display:flex;flex-direction:column;text-align:center;font-size:12px;padding:7px}
+ #flavours canvas{width:26px;height:26px}
+ #flavours strong{font-size:16px}
+ #kitchen h2,#panel:has(.nextOrder) h2{font-size:21px;margin:0}
+ .nextOrder canvas{display:none}
+ #kitchen p,#panel:has(.nextOrder) p{font-size:13px;margin:4px 0 8px}
+ .simmer{margin-top:10px}
+}
+
+.nextOrder small{display:block;color:#a0e4d5;letter-spacing:0;text-transform:none;padding:0 12px 7px;font:13px/1.3 system-ui}
+#seasonAgain[hidden]{display:none}
+#seasonAgain{color:#ffeda8;border-color:#ffcd65}
+@media(max-width:480px){
+ #panel:has(.nextOrder){padding:14px}
+ #panel:has(.nextOrder) h2{font-size:23px}
+ #panel:has(.nextOrder) button{font-size:13px;padding:9px}
+ .nextOrder p{margin-bottom:4px}
+}

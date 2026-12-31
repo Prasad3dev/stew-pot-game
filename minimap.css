@@ -7,3 +7,45 @@ dialog.atlas{width:fit-content;max-width:98vw;max-height:98dvh;padding:14px;text
 #atlasView{display:block;max-width:88vw;max-height:calc(96dvh - 150px);margin:auto;border:2px solid #eabd63;cursor:zoom-out;image-rendering:auto}
 .atlas p{max-width:84vw;font-size:13px;margin:6px auto 9px}
 .atlas #reset{display:none}
+#view #minimap{width:clamp(114px,13.5vw,174px)}
+#bearings,#mission{
+  position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;
+  text-align:center;color:#fff0bb;z-index:1;
+}
+#bearings{display:flex;gap:5px;top:86px}
+#bearings span,#mission{
+  background:linear-gradient(#185750,#103633);border:2px solid #f1bf68;
+  box-shadow:0 2px 0 #40251d,0 4px 7px #13252555;border-radius:12px;
+}
+#bearings span{display:flex;align-items:center;gap:5px;padding:5px 9px;font-size:14px}
+#bearings i{width:16px;height:16px;background:#ffce60;clip-path:polygon(0 9%,100% 50%,0 91%,21% 50%)}
+#mission{top:23%;padding:10px 19px;width:max-content;max-width:70%;font-size:15px}
+#mission strong{display:block;color:#ffda76;font:bold 22px Georgia;margin-bottom:3px}
+.racing #bearings,#mission[hidden]{display:none}
+@media(max-width:760px){
+ #view #minimap{width:clamp(92px,16vw,116px)}
+ #bearings span{font-size:12px;padding:4px 6px;gap:3px}
+ #bearings i{width:13px;height:13px}
+ #mission{left:8px;transform:none;top:31%;max-width:calc(100% - 131px);font-size:13px}
+ #mission strong{font-size:17px}
+}
+@media(max-width:459px){
+ #bearings{top:151px;left:7px;transform:none;flex-wrap:wrap;max-width:calc(100% - 116px)}
+ #bearings span{font-size:11px}
+ #mission{top:32%}
+}
+@media(max-height:480px){
+ #view #minimap{width:84px}
+ #bearings{top:58px}
+ #mission{top:36%;left:8px;transform:none;max-width:42%;font-size:12px}
+}
+
+@media(max-width:459px){
+ #view #minimap{right:8px;top:147px;width:92px}
+ #view #mapToggle{right:8px;top:108px}
+ #goal{max-width:calc(100vw - 185px)}
+}
+@media(max-height:480px) and (min-width:460px){
+ #view #minimap{top:95px;width:84px}
+}
+

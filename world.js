@@ -12,7 +12,7 @@ const trees=[[39,818],[132,799],[184,814],[28,933],[119,963],[19,1112],[140,1212
   [205,1271],[308,786],[651,784],[349,1040],
   [608,1040],[322,1242],[424,1278],[536,1278],[638,1242],[766,828],[920,831],
   [772,990],[972,1018],[783,1226],[44,48],[835,101],[922,80]]
-const hedges=[[0,1000,157,19],[118,1090,100,17],[749,935,105,18],
+const hedges=[[0,1000,157,19],[118,1090,100,17],[749,955,105,18],
   [832,1040,128,18]]
 const rivers=[225,675]
 const bridges=[885,1140]
@@ -23,7 +23,7 @@ function blocked(x,y){
   if(wildBlocked(x,y))return true
   if(y>745&&y<1285){
     if(stalls.some(([a,b])=>Math.abs(x-a)<25&&y>b-26&&y<b+4))return true
-    if(rivers.some(left=>x>left-5&&x<left+65)&&!bridges.some(mid=>Math.abs(y-mid)<24))return true
+    if(rivers.some(left=>x>left-5&&x<left+65)&&!fordOpen(x,y)&&!bridges.some(mid=>Math.abs(y-mid)<24))return true
     if(!gateOpen&&Math.abs(x-705)<12&&Math.abs(y-885)<35)return true
     if(hedges.some(([a,b,w,h])=>x>a-6&&x<a+w+6&&y>b-5&&y<b+h+5))return true
   }

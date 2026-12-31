@@ -232,13 +232,17 @@ function drawHill(){
       polygon('#fffaccaa',w/2+x,h/2+y,w/2+x*1.15,h/2+y*1.15,w/2+x,h/2+y+2)
     }
   }
+  gateLights(project)
   if(race.hazard)drawHazard(project,race.hazard)
   // The robot uses the same lane coordinates as pickups and obstacles.
   const runner=project(0)
-  chaseRobot(runner.x+race.lane*runner.r,runner.y,Math.min(h/285,w/330))
+  const runnerX=runner.x+race.lane*runner.r
+  const runnerSize=Math.min(h/285,w/330)
+  chaseRobot(runnerX,runner.y,runnerSize)
+  drawFlavour(runnerX,runner.y-jumpHeight()*58*runnerSize,runnerSize)
   // After crossing the robot, hazards are closer to the camera.
   for(const passed of race.passing)drawHazard(project,passed)
-  if(race.countdown>0||race.clock<.55){
+  if(!race.brief&&(race.countdown>0||race.clock<.55)){
     tag(w/2,h*.47,track.name.toUpperCase()+'  ·  '+hillLength+' m',gold)
     g.fillStyle=cream
     g.font='bold 30px monospace'

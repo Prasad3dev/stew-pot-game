@@ -32,9 +32,7 @@
   <label>Sound <input type="checkbox" id="master"></label>
   <label>Music <input type="range" id="music" min="0" max="100"></label>
   <label>Effects <input type="range" id="effects" min="0" max="100"></label>
-  <label for="life">Robot hearts <output id="lifeCount"></output></label>
-  <input type="range" id="life" min="1" max="6" step="1">
-  <p>More hearts make monster fights easier. Each hit costs one heart. Race rules stay the same.</p>
+  <p>You have four hearts to gather ingredients. Losing all four restarts the level.</p>
   <button id="done">Done</button>
 </dialog>
 <main inert>
@@ -52,7 +50,9 @@
 <div><label id="tank">Fuel</label><meter id="fuel" min="0" max="100"></meter></div>
 </div>
 <div id="view">
-<canvas id="map" tabindex="0" aria-label="Boulder Pass game. Move with arrows or WASD. Hold F or the mouse button to fire. Enter starts delivery. W or Up jumps. Space boosts. Escape pauses."></canvas>
+<div id="bearings" aria-label="Directions to the nearest ingredients"></div>
+<div id="mission" role="status" hidden><strong></strong><span></span></div>
+<canvas id="map" tabindex="0" aria-label="Boulder Pass game. Move with arrows or WASD. Hold F or the mouse button to fire. Follow the ingredient arrows. Delivery starts automatically at the stove. W or Up jumps. Space boosts. Escape pauses."></canvas>
 <button id="mapToggle" aria-expanded="true" aria-controls="minimap">Map −</button>
 <canvas id="minimap" role="button" tabindex="0" aria-haspopup="dialog" title="Open full map" width="192" height="192" aria-label="Boulder Pass map. Cyan dot is you, gold pot is dinner, red flag is Hill Village."></canvas>
 <div id="stick"><i></i></div>
@@ -61,7 +61,14 @@
 </section>
 <aside><span><kbd>WASD</kbd> Move</span><span><kbd>W / ↑</kbd> Jump</span><span><kbd>Space</kbd> Boost</span><span><kbd>Esc</kbd> Pause</span></aside>
 </main>
-<dialog id="panel"><small>BOULDER PASS</small><h2 id="heading"></h2><div id="info"></div><button id="resume"></button><button id="reset">Restart level</button><button id="toLevels">Levels</button><button id="pauseHome">Home</button><button id="pauseSettings">Settings</button></dialog>
+<dialog id="kitchen" aria-labelledby="dish">
+  <small>At the stove</small>
+  <h2 id="dish"></h2>
+  <p id="roadTip"></p>
+  <div id="flavours"></div>
+  <div class="simmer"><span id="cookSeconds"></span><button id="cookWait">Pause timer</button></div>
+</dialog>
+<dialog id="panel"><small>BOULDER PASS</small><h2 id="heading"></h2><div id="info"></div><button id="resume"></button><button id="seasonAgain" hidden>Change flavour</button><button id="reset">Restart level</button><button id="toLevels">Levels</button><button id="pauseHome">Home</button><button id="pauseSettings">Settings</button></dialog>
 <script src="art.js"></script>
 <script src="world.js"></script>
 <script src="courtyard.js"></script>
@@ -73,7 +80,7 @@
 <script src="audio.js"></script>
 <script src="movement.js"></script>
 <script src="combat.js"></script>
-<script src="render.js"></scriptc>
+<script src="render.js"></script>
 <script src="tracks.js"></script>
 <script src="track-art.js"></script>
 <script src="hill-hazards.js"></script>
@@ -86,6 +93,8 @@
 <script src="ui.js"></script>
 <script src="campaign.js"></script>
 <script src="menu.js"></script>
+<script src="navigation.js"></script>
+<script src="orders.js"></script>
+<script src="market-art.js"></script>
 <script src="game.js"></script>
 </body></html>
-

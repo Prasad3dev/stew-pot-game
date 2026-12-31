@@ -35,7 +35,8 @@ function walk(dt){
   move(hero,dx*dt*135/length,dy*dt*135/length)
 }
 function collect(){
-  for(const it of items){
+  for(const it of gatherTargets()){
+    if(it.taken)continue
     if(distance(hero,it)>15)continue
     if(it.guard?.hp>0){
       say('Defeat the marked guardian to harvest!')
@@ -48,20 +49,19 @@ function collect(){
       if(bag.length===3)continue
       bag.push(it.type)
     }
+    const reward=harvestBonus(it)
     it.taken=true
     tone(570+bag.length*90)
-    say('+ '+names[it.type])
+    say(reward||'+ '+names[it.type])
   }
   items=items.filter(it=>!it.taken)
   if(bag.length&&distance(hero,stove)<31){
     for(const type of bag)stored[type]++
     bag=[]
-    health=maxHearts
     tone(930,.2)
     say('Ingredients added!')
     if(stored.every((n,i)=>n===recipe[i])){
-      phase='ready'
-      say('Dinner is ready!')
+      showKitchen()
     }
   }
 }

@@ -42,7 +42,7 @@ function reset(retry=false){
   document.body.classList.remove('racing')
   byId('preview').hidden=false
   byId('action').disabled=false
-  byId('minimap').setAttribute('aria-label','Open full village map. Cyan dot is you. Gold pot is dinner.')
+  byId('minimap').setAttribute('aria-label','Open full village map. Cyan dot is you. Gold arrows point to ingredients or the stove.')
   hudKey=''
   byId('fuel').value=0
   hero={x:440,y:1050,face:1,walking:false,bridgeGrace:0,bridgeEntry:0,recoil:null}
@@ -76,11 +76,7 @@ function clearInput(){
 function command(){
   if(panel.open)return
   if(phase==='gather')return pause()
-  if(phase==='ready'){
-    if(distance(hero,stove)>54)return say('Return to the stove to start.')
-    startHill(track)
-    saveGame()
-  }else if(phase==='race'){
+  if(phase==='race'){
     boostHill()
   }
 }
